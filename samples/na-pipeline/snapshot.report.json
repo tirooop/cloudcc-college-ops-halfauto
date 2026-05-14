@@ -1,0 +1,13 @@
+{
+  "generatedAt": "2026-04-18T15:36:23.067Z",
+  "currentDir": "temp-check\\na-pipeline\\current",
+  "latestDir": "temp-check\\na-pipeline\\latest",
+  "copied": [
+    "schools_raw_snapshot.csv",
+    "schools_normalized.csv",
+    "programs_normalized.csv",
+    "timeline_events_normalized.csv",
+    "requirements_normalized.csv",
+    "staging.report.json"
+  ]
+}

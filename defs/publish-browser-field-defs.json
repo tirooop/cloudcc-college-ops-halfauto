@@ -1,0 +1,1105 @@
+{
+  "generatedAt": "2026-03-26T00:00:00.000Z",
+  "sections": [
+    {
+      "label": "College_Recommendation_Publish",
+      "apiName": "college_recommendation_publish",
+      "fields": [
+        {
+          "fieldLabel": "Student User ID",
+          "apiName": "student_user_id",
+          "type": "Lookup (Student_Users)",
+          "required": "Yes",
+          "picklistValues": ""
+        },
+        {
+          "fieldLabel": "Student Contact ID",
+          "apiName": "student_contact_id",
+          "type": "Lookup (Contact)",
+          "required": "Yes",
+          "picklistValues": ""
+        },
+        {
+          "fieldLabel": "Firm ID",
+          "apiName": "firm_id",
+          "type": "Lookup (Consulting_Firms)",
+          "required": "No",
+          "picklistValues": ""
+        },
+        {
+          "fieldLabel": "Advisor User ID",
+          "apiName": "advisor_user_id",
+          "type": "Lookup (Advisor_Users)",
+          "required": "No",
+          "picklistValues": ""
+        },
+        {
+          "fieldLabel": "Relation ID",
+          "apiName": "relation_id",
+          "type": "Lookup (Student_Consultant_Relations)",
+          "required": "No",
+          "picklistValues": ""
+        },
+        {
+          "fieldLabel": "Publish Status",
+          "apiName": "publish_status",
+          "type": "Picklist (Single)",
+          "required": "Yes",
+          "picklistValues": "`Draft`, `Waiting_Payment`, `Active`, `Archived`, `Cancelled`"
+        },
+        {
+          "fieldLabel": "Payment Optional",
+          "apiName": "is_payment_optional",
+          "type": "Checkbox",
+          "required": "No",
+          "picklistValues": ""
+        },
+        {
+          "fieldLabel": "Payment Status",
+          "apiName": "payment_status",
+          "type": "Picklist (Single)",
+          "required": "No",
+          "picklistValues": "`Not_Required`, `Pending`, `Paid`, `Refunded`"
+        },
+        {
+          "fieldLabel": "Total Price",
+          "apiName": "total_price",
+          "type": "Number",
+          "required": "No",
+          "picklistValues": ""
+        },
+        {
+          "fieldLabel": "Payment Currency",
+          "apiName": "payment_currency",
+          "type": "Picklist (Single)",
+          "required": "No",
+          "picklistValues": "`USD`, `CNY`, `HKD`, `EUR`, `Other`"
+        },
+        {
+          "fieldLabel": "College Count",
+          "apiName": "college_count",
+          "type": "Number",
+          "required": "Yes",
+          "picklistValues": ""
+        },
+        {
+          "fieldLabel": "Version",
+          "apiName": "version",
+          "type": "Number",
+          "required": "Yes",
+          "picklistValues": ""
+        },
+        {
+          "fieldLabel": "Is Current",
+          "apiName": "is_current",
+          "type": "Checkbox",
+          "required": "Yes",
+          "picklistValues": ""
+        },
+        {
+          "fieldLabel": "Notes",
+          "apiName": "notes",
+          "type": "Text Area",
+          "required": "No",
+          "picklistValues": ""
+        }
+      ]
+    },
+    {
+      "label": "College Recommendation Publish Items",
+      "apiName": "publish_items",
+      "fields": [
+        {
+          "fieldLabel": "Publish ID",
+          "apiName": "publish_id",
+          "type": "Lookup (College_Recommendation_Publish)",
+          "required": "Yes",
+          "picklistValues": ""
+        },
+        {
+          "fieldLabel": "College ID",
+          "apiName": "college_id",
+          "type": "Lookup (Colleges)",
+          "required": "Yes",
+          "picklistValues": ""
+        },
+        {
+          "fieldLabel": "Item Order",
+          "apiName": "item_order",
+          "type": "Number",
+          "required": "Yes",
+          "picklistValues": ""
+        },
+        {
+          "fieldLabel": "Tier Category",
+          "apiName": "tier_category",
+          "type": "Picklist (Single)",
+          "required": "Yes",
+          "picklistValues": "`Reach`, `Target`, `Safety`"
+        },
+        {
+          "fieldLabel": "Match Evidence Type",
+          "apiName": "match_evidence_type",
+          "type": "Picklist (Single)",
+          "required": "No",
+          "picklistValues": "`AI`, `Advisor`, `Imported`"
+        },
+        {
+          "fieldLabel": "Advisor Note",
+          "apiName": "advisor_note",
+          "type": "Text Area",
+          "required": "No",
+          "picklistValues": ""
+        },
+        {
+          "fieldLabel": "Source Version Tag",
+          "apiName": "source_version_tag",
+          "type": "Text",
+          "required": "No",
+          "picklistValues": ""
+        }
+      ]
+    },
+    {
+      "label": "Payments",
+      "apiName": "payments",
+      "fields": [
+        {
+          "fieldLabel": "Publish ID",
+          "apiName": "publish_id",
+          "type": "Lookup (College_Recommendation_Publish)",
+          "required": "Yes",
+          "picklistValues": ""
+        },
+        {
+          "fieldLabel": "Student User ID",
+          "apiName": "student_user_id",
+          "type": "Lookup (Student_Users)",
+          "required": "No",
+          "picklistValues": ""
+        },
+        {
+          "fieldLabel": "Payment Status",
+          "apiName": "payment_status",
+          "type": "Picklist (Single)",
+          "required": "Yes",
+          "picklistValues": "`Pending`, `Succeeded`, `Failed`, `Refunded`"
+        },
+        {
+          "fieldLabel": "Amount",
+          "apiName": "amount",
+          "type": "Number",
+          "required": "No",
+          "picklistValues": ""
+        },
+        {
+          "fieldLabel": "Currency",
+          "apiName": "currency",
+          "type": "Picklist (Single)",
+          "required": "No",
+          "picklistValues": "`USD`, `CNY`, `HKD`, `EUR`, `Other`"
+        },
+        {
+          "fieldLabel": "Provider",
+          "apiName": "provider",
+          "type": "Picklist (Single)",
+          "required": "No",
+          "picklistValues": "`Stripe`, `PayPal`, `Offline`, `Other`"
+        },
+        {
+          "fieldLabel": "Provider Transaction ID",
+          "apiName": "provider_transaction_id",
+          "type": "Text",
+          "required": "No",
+          "picklistValues": ""
+        }
+      ]
+    },
+    {
+      "label": "College_Match_Results",
+      "apiName": "college_match_results",
+      "fields": [
+        {
+          "fieldLabel": "Student User ID",
+          "apiName": "student_user_id",
+          "type": "Lookup (Student_Users)",
+          "required": "Yes",
+          "picklistValues": ""
+        },
+        {
+          "fieldLabel": "Student Contact ID",
+          "apiName": "student_contact_id",
+          "type": "Lookup (Contact)",
+          "required": "Yes",
+          "picklistValues": ""
+        },
+        {
+          "fieldLabel": "Advisor User ID",
+          "apiName": "advisor_user_id",
+          "type": "Lookup (Advisor_Users)",
+          "required": "No",
+          "picklistValues": ""
+        },
+        {
+          "fieldLabel": "Match Source",
+          "apiName": "match_source",
+          "type": "Picklist (Single)",
+          "required": "Yes",
+          "picklistValues": "`AI`, `Advisor_Manual`, `Imported`"
+        },
+        {
+          "fieldLabel": "Match Score",
+          "apiName": "match_score",
+          "type": "Number",
+          "required": "No",
+          "picklistValues": ""
+        },
+        {
+          "fieldLabel": "Match Date",
+          "apiName": "match_date",
+          "type": "Date",
+          "required": "No",
+          "picklistValues": ""
+        },
+        {
+          "fieldLabel": "Academic Fit Level",
+          "apiName": "academic_fit_level",
+          "type": "Picklist (Single)",
+          "required": "No",
+          "picklistValues": "`Reach`, `Target`, `Safety`"
+        },
+        {
+          "fieldLabel": "Financial Fit Level",
+          "apiName": "financial_fit_level",
+          "type": "Picklist (Single)",
+          "required": "No",
+          "picklistValues": "`High Cost`, `Medium Cost`, `Low Cost`, `Unknown`"
+        },
+        {
+          "fieldLabel": "Preference Fit Level",
+          "apiName": "preference_fit_level",
+          "type": "Picklist (Single)",
+          "required": "No",
+          "picklistValues": "`High`, `Medium`, `Low`, `Unknown`"
+        },
+        {
+          "fieldLabel": "Is In Advisor Pool",
+          "apiName": "is_in_advisor_pool",
+          "type": "Checkbox",
+          "required": "No",
+          "picklistValues": ""
+        },
+        {
+          "fieldLabel": "Is Quick Recommended",
+          "apiName": "is_quick_recommended",
+          "type": "Checkbox",
+          "required": "No",
+          "picklistValues": ""
+        },
+        {
+          "fieldLabel": "Is Student Visible",
+          "apiName": "is_student_visible",
+          "type": "Checkbox",
+          "required": "No",
+          "picklistValues": ""
+        },
+        {
+          "fieldLabel": "Version Tag",
+          "apiName": "version_tag",
+          "type": "Text",
+          "required": "No",
+          "picklistValues": ""
+        }
+      ]
+    },
+    {
+      "label": "College_Match_Details",
+      "apiName": "college_match_details",
+      "fields": [
+        {
+          "fieldLabel": "Match Result ID",
+          "apiName": "match_result_id",
+          "type": "Lookup (College_Match_Results)",
+          "required": "Yes",
+          "picklistValues": ""
+        },
+        {
+          "fieldLabel": "College ID",
+          "apiName": "college_id",
+          "type": "Lookup (Colleges)",
+          "required": "Yes",
+          "picklistValues": ""
+        },
+        {
+          "fieldLabel": "Program ID",
+          "apiName": "program_id",
+          "type": "Lookup (College_Programs)",
+          "required": "No",
+          "picklistValues": ""
+        },
+        {
+          "fieldLabel": "Tier Category",
+          "apiName": "tier_category",
+          "type": "Picklist (Single)",
+          "required": "No",
+          "picklistValues": "`Reach`, `Target`, `Safety`"
+        },
+        {
+          "fieldLabel": "Advisor Note",
+          "apiName": "advisor_note",
+          "type": "Text Area",
+          "required": "No",
+          "picklistValues": ""
+        },
+        {
+          "fieldLabel": "Is Student Visible",
+          "apiName": "is_student_visible",
+          "type": "Checkbox",
+          "required": "No",
+          "picklistValues": ""
+        }
+      ]
+    },
+    {
+      "label": "Tasks",
+      "apiName": "tasks",
+      "fields": [
+        {
+          "fieldLabel": "Task Title",
+          "apiName": "task_title",
+          "type": "Text",
+          "required": "Yes",
+          "picklistValues": ""
+        },
+        {
+          "fieldLabel": "Task Description",
+          "apiName": "task_description",
+          "type": "Text Area",
+          "required": "No",
+          "picklistValues": ""
+        },
+        {
+          "fieldLabel": "Assigned To Contact ID",
+          "apiName": "assigned_to_contact_id",
+          "type": "Lookup (Contact)",
+          "required": "Yes",
+          "picklistValues": ""
+        },
+        {
+          "fieldLabel": "Created By Contact ID",
+          "apiName": "created_by_contact_id",
+          "type": "Lookup (Contact)",
+          "required": "Yes",
+          "picklistValues": ""
+        },
+        {
+          "fieldLabel": "Student Contact ID",
+          "apiName": "student_contact_id",
+          "type": "Lookup (Contact)",
+          "required": "No",
+          "picklistValues": ""
+        },
+        {
+          "fieldLabel": "College ID",
+          "apiName": "college_id",
+          "type": "Lookup (Colleges)",
+          "required": "No",
+          "picklistValues": ""
+        },
+        {
+          "fieldLabel": "Created From Template ID",
+          "apiName": "created_from_template_id",
+          "type": "Lookup (Task_Templates)",
+          "required": "No",
+          "picklistValues": ""
+        },
+        {
+          "fieldLabel": "Created From Template Item ID",
+          "apiName": "created_from_template_item_id",
+          "type": "Lookup (Task_Template_Items)",
+          "required": "No",
+          "picklistValues": ""
+        },
+        {
+          "fieldLabel": "Recommendation Publish ID",
+          "apiName": "recommendation_publish_id",
+          "type": "Lookup (College_Recommendation_Publish)",
+          "required": "No",
+          "picklistValues": ""
+        },
+        {
+          "fieldLabel": "Deadline Event Type",
+          "apiName": "deadline_event_type",
+          "type": "Picklist (Single)",
+          "required": "No",
+          "picklistValues": "`Early_Action_Deadline`, `Early_Decision_Deadline`, `Regular_Deadline`, `Rolling_Deadline`, `Application_Submit_Target`, `Interview_Date`, `Deposit_Deadline`, `Other`"
+        },
+        {
+          "fieldLabel": "Student Visible",
+          "apiName": "is_student_visible",
+          "type": "Checkbox",
+          "required": "No",
+          "picklistValues": ""
+        },
+        {
+          "fieldLabel": "Task Type",
+          "apiName": "task_type",
+          "type": "Picklist (Single)",
+          "required": "No",
+          "picklistValues": "`Essay Writing`, `Application Submission`, `Document Collection`, `Interview Preparation`, `Scholarship Application`, `Transcript Request`, `Recommendation Letter`, `Test Registration`, `School Research`, `Financial Aid Application`, `Portfolio Preparation`, `Meeting Attendance`, `Other`"
+        },
+        {
+          "fieldLabel": "Priority",
+          "apiName": "priority",
+          "type": "Picklist (Single)",
+          "required": "No",
+          "picklistValues": "`High`, `Medium`, `Low`, `Urgent`"
+        },
+        {
+          "fieldLabel": "Status",
+          "apiName": "status",
+          "type": "Picklist (Single)",
+          "required": "No",
+          "picklistValues": "`Not Started`, `In Progress`, `Completed`, `Overdue`, `Cancelled`, `On Hold`, `Under Review`"
+        },
+        {
+          "fieldLabel": "Due Date",
+          "apiName": "due_date",
+          "type": "Date/Time",
+          "required": "No",
+          "picklistValues": ""
+        }
+      ]
+    },
+    {
+      "label": "Application_Timeline_Items",
+      "apiName": "application_timeline_items",
+      "fields": [
+        {
+          "fieldLabel": "Student User ID",
+          "apiName": "student_user_id",
+          "type": "Lookup (Student_Users)",
+          "required": "Yes",
+          "picklistValues": ""
+        },
+        {
+          "fieldLabel": "College ID",
+          "apiName": "college_id",
+          "type": "Lookup (Colleges)",
+          "required": "No",
+          "picklistValues": ""
+        },
+        {
+          "fieldLabel": "Program ID",
+          "apiName": "program_id",
+          "type": "Lookup (College_Programs)",
+          "required": "No",
+          "picklistValues": ""
+        },
+        {
+          "fieldLabel": "Timeline Type",
+          "apiName": "timeline_type",
+          "type": "Picklist (Single)",
+          "required": "No",
+          "picklistValues": "`School Level`, `Program Level`"
+        },
+        {
+          "fieldLabel": "Event Type",
+          "apiName": "event_type",
+          "type": "Picklist (Single)",
+          "required": "No",
+          "picklistValues": "`Early Action Deadline`, `Early Decision Deadline`, `Regular Deadline`, `Application Submit Target`, `Interview Date`, `Deposit Deadline`, `Other`"
+        },
+        {
+          "fieldLabel": "Event Title",
+          "apiName": "event_title",
+          "type": "Text",
+          "required": "No",
+          "picklistValues": ""
+        },
+        {
+          "fieldLabel": "Event Date",
+          "apiName": "event_date",
+          "type": "Date",
+          "required": "No",
+          "picklistValues": ""
+        },
+        {
+          "fieldLabel": "Is Major",
+          "apiName": "is_major",
+          "type": "Checkbox",
+          "required": "No",
+          "picklistValues": ""
+        },
+        {
+          "fieldLabel": "Is Student Visible",
+          "apiName": "is_student_visible",
+          "type": "Checkbox",
+          "required": "No",
+          "picklistValues": ""
+        },
+        {
+          "fieldLabel": "Source Type",
+          "apiName": "source_type",
+          "type": "Picklist (Single)",
+          "required": "No",
+          "picklistValues": "`Template`, `College Config`, `Manual`"
+        },
+        {
+          "fieldLabel": "Recommendation Publish ID",
+          "apiName": "recommendation_publish_id",
+          "type": "Lookup (College_Recommendation_Publish)",
+          "required": "No",
+          "picklistValues": ""
+        },
+        {
+          "fieldLabel": "Event Description",
+          "apiName": "event_description",
+          "type": "Text Area",
+          "required": "No",
+          "picklistValues": ""
+        },
+        {
+          "fieldLabel": "Notes",
+          "apiName": "notes",
+          "type": "Text Area",
+          "required": "No",
+          "picklistValues": ""
+        },
+        {
+          "fieldLabel": "Source URL",
+          "apiName": "source_url",
+          "type": "Text Area",
+          "required": "No",
+          "picklistValues": ""
+        },
+        {
+          "fieldLabel": "Last Verified At",
+          "apiName": "last_verified_at",
+          "type": "Date/Time",
+          "required": "No",
+          "picklistValues": ""
+        },
+        {
+          "fieldLabel": "Review Status",
+          "apiName": "review_status",
+          "type": "Picklist (Single)",
+          "required": "No",
+          "picklistValues": "`auto_accepted`, `manual_review`, `verified`"
+        },
+        {
+          "fieldLabel": "Admission Cycle",
+          "apiName": "admission_cycle",
+          "type": "Picklist (Single)",
+          "required": "No",
+          "picklistValues": "`Fall`, `Spring`, `Summer`, `Rolling`"
+        },
+        {
+          "fieldLabel": "Deadline Round",
+          "apiName": "deadline_round",
+          "type": "Picklist (Single)",
+          "required": "No",
+          "picklistValues": "`EA`, `ED1`, `ED2`, `RD`, `Deposit`, `Interview`, `Submit Target`, `Other`"
+        },
+        {
+          "fieldLabel": "Display Order",
+          "apiName": "display_order",
+          "type": "Number",
+          "required": "No",
+          "picklistValues": ""
+        },
+        {
+          "fieldLabel": "Label Short",
+          "apiName": "label_short",
+          "type": "Text",
+          "required": "No",
+          "picklistValues": ""
+        },
+        {
+          "fieldLabel": "Audience Scope",
+          "apiName": "audience_scope",
+          "type": "Picklist (Single)",
+          "required": "No",
+          "picklistValues": "`All Applicants`, `First-Year`, `International`, `Transfer`"
+        },
+        {
+          "fieldLabel": "Intake Year",
+          "apiName": "intake_year",
+          "type": "Number",
+          "required": "No",
+          "picklistValues": ""
+        },
+        {
+          "fieldLabel": "Is Estimated",
+          "apiName": "is_estimated",
+          "type": "Checkbox",
+          "required": "No",
+          "picklistValues": ""
+        }
+      ]
+    },
+    {
+      "label": "Colleges",
+      "apiName": "colleges",
+      "fields": [
+        {
+          "fieldLabel": "College External ID",
+          "apiName": "college_external_id",
+          "type": "Text",
+          "required": "No",
+          "picklistValues": ""
+        },
+        {
+          "fieldLabel": "College Name",
+          "apiName": "college_name",
+          "type": "Text",
+          "required": "Yes",
+          "picklistValues": ""
+        },
+        {
+          "fieldLabel": "City",
+          "apiName": "city",
+          "type": "Text",
+          "required": "No",
+          "picklistValues": ""
+        },
+        {
+          "fieldLabel": "State",
+          "apiName": "state",
+          "type": "Text",
+          "required": "No",
+          "picklistValues": ""
+        },
+        {
+          "fieldLabel": "Address",
+          "apiName": "address",
+          "type": "Text",
+          "required": "No",
+          "picklistValues": ""
+        },
+        {
+          "fieldLabel": "Website",
+          "apiName": "website",
+          "type": "Text",
+          "required": "No",
+          "picklistValues": ""
+        },
+        {
+          "fieldLabel": "College Type",
+          "apiName": "college_type",
+          "type": "Picklist (Single)",
+          "required": "No",
+          "picklistValues": "`Public`, `Private`, `For-profit`, `Community College`, `Liberal Arts`, `Research University`, `Technical Institute`"
+        },
+        {
+          "fieldLabel": "Size Category",
+          "apiName": "size_category",
+          "type": "Picklist (Single)",
+          "required": "No",
+          "picklistValues": "`Small (Under 5,000)`, `Medium (5,000-15,000)`, `Large (Over 15,000)`"
+        },
+        {
+          "fieldLabel": "Enrollment",
+          "apiName": "enrollment",
+          "type": "Number",
+          "required": "No",
+          "picklistValues": ""
+        },
+        {
+          "fieldLabel": "Acceptance Rate",
+          "apiName": "acceptance_rate",
+          "type": "Number",
+          "required": "No",
+          "picklistValues": ""
+        },
+        {
+          "fieldLabel": "Tuition In State",
+          "apiName": "tuition_in_state",
+          "type": "Number",
+          "required": "No",
+          "picklistValues": ""
+        },
+        {
+          "fieldLabel": "Tuition Out State",
+          "apiName": "tuition_out_state",
+          "type": "Number",
+          "required": "No",
+          "picklistValues": ""
+        },
+        {
+          "fieldLabel": "Ranking National",
+          "apiName": "ranking_national",
+          "type": "Number",
+          "required": "No",
+          "picklistValues": ""
+        },
+        {
+          "fieldLabel": "SAT Range Low",
+          "apiName": "sat_range_low",
+          "type": "Number",
+          "required": "No",
+          "picklistValues": ""
+        },
+        {
+          "fieldLabel": "SAT Range High",
+          "apiName": "sat_range_high",
+          "type": "Number",
+          "required": "No",
+          "picklistValues": ""
+        },
+        {
+          "fieldLabel": "Country",
+          "apiName": "country",
+          "type": "Text",
+          "required": "No",
+          "picklistValues": ""
+        },
+        {
+          "fieldLabel": "Province Or State",
+          "apiName": "province_or_state",
+          "type": "Text",
+          "required": "No",
+          "picklistValues": ""
+        },
+        {
+          "fieldLabel": "School Name Normalized",
+          "apiName": "school_name_normalized",
+          "type": "Text",
+          "required": "No",
+          "picklistValues": ""
+        },
+        {
+          "fieldLabel": "Source Type",
+          "apiName": "source_type",
+          "type": "Picklist (Single)",
+          "required": "No",
+          "picklistValues": "`Admissions_BigSheet`, `Official_Website`, `Scorecard`, `Manual_Reviewed`, `Derived_Matching`"
+        },
+        {
+          "fieldLabel": "Match Confidence",
+          "apiName": "match_confidence",
+          "type": "Picklist (Single)",
+          "required": "No",
+          "picklistValues": "`High`, `Medium`, `Low`"
+        },
+        {
+          "fieldLabel": "Website Match Reason",
+          "apiName": "website_match_reason",
+          "type": "Picklist (Single)",
+          "required": "No",
+          "picklistValues": "`Domain_Exact`, `Domain_Similar`, `Path_Exact`, `Domain_Conflict`, `No_Website`"
+        },
+        {
+          "fieldLabel": "Admission Rounds Supported",
+          "apiName": "admission_rounds_supported",
+          "type": "Picklist (Multi)",
+          "required": "No",
+          "picklistValues": "`Spring`, `EDI`, `EDII`, `EA`, `RD`, `Rolling`"
+        },
+        {
+          "fieldLabel": "Requirements Available",
+          "apiName": "requirements_available",
+          "type": "Picklist (Multi)",
+          "required": "No",
+          "picklistValues": "`TOEFL`, `IELTS`, `SAT_ACT`, `GPA`, `Interview`, `Conditional`"
+        },
+        {
+          "fieldLabel": "Data Quality Flags",
+          "apiName": "data_quality_flags",
+          "type": "Picklist (Multi)",
+          "required": "No",
+          "picklistValues": "`Missing_State`, `Name_Normalized`, `Website_Verified`, `Manual_Reviewed`, `Low_Confidence`"
+        },
+        {
+          "fieldLabel": "Source URL",
+          "apiName": "source_url",
+          "type": "Text",
+          "required": "No",
+          "picklistValues": ""
+        },
+        {
+          "fieldLabel": "Mapping Version",
+          "apiName": "mapping_version",
+          "type": "Text",
+          "required": "No",
+          "picklistValues": ""
+        }
+      ]
+    },
+    {
+      "label": "College_Programs",
+      "apiName": "college_programs",
+      "fields": [
+        {
+          "fieldLabel": "College ID",
+          "apiName": "college_id",
+          "type": "Lookup (Colleges)",
+          "required": "Yes",
+          "picklistValues": ""
+        },
+        {
+          "fieldLabel": "Program Name",
+          "apiName": "program_name",
+          "type": "Text",
+          "required": "Yes",
+          "picklistValues": ""
+        },
+        {
+          "fieldLabel": "Degree Level",
+          "apiName": "degree_level",
+          "type": "Picklist (Single)",
+          "required": "No",
+          "picklistValues": "`Undergraduate`, `Graduate`, `Certificate`, `Other`"
+        },
+        {
+          "fieldLabel": "Program Type",
+          "apiName": "program_type",
+          "type": "Picklist (Single)",
+          "required": "No",
+          "picklistValues": "`Main_Program`, `Dual_Degree`, `Honors_Program`, `Other`"
+        },
+        {
+          "fieldLabel": "Description",
+          "apiName": "description",
+          "type": "Text Area",
+          "required": "No",
+          "picklistValues": ""
+        },
+        {
+          "fieldLabel": "Default Priority",
+          "apiName": "default_priority",
+          "type": "Picklist (Single)",
+          "required": "No",
+          "picklistValues": "`High`, `Medium`, `Low`"
+        }
+      ]
+    },
+    {
+      "label": "Advisor_Dashboards",
+      "apiName": "advisor_dashboards",
+      "fields": [
+        {
+          "fieldLabel": "Advisor User ID",
+          "apiName": "advisor_user_id",
+          "type": "Lookup (Advisor_Users)",
+          "required": "Yes",
+          "picklistValues": ""
+        },
+        {
+          "fieldLabel": "Firm ID",
+          "apiName": "firm_id",
+          "type": "Lookup (Consulting_Firms)",
+          "required": "No",
+          "picklistValues": ""
+        },
+        {
+          "fieldLabel": "Assigned Students Count",
+          "apiName": "assigned_students_count",
+          "type": "Number",
+          "required": "No",
+          "picklistValues": ""
+        },
+        {
+          "fieldLabel": "Active Relations Count",
+          "apiName": "active_relations_count",
+          "type": "Number",
+          "required": "No",
+          "picklistValues": ""
+        },
+        {
+          "fieldLabel": "Pending Publish Count",
+          "apiName": "pending_publish_count",
+          "type": "Number",
+          "required": "No",
+          "picklistValues": ""
+        },
+        {
+          "fieldLabel": "Active Published Count",
+          "apiName": "active_published_count",
+          "type": "Number",
+          "required": "No",
+          "picklistValues": ""
+        },
+        {
+          "fieldLabel": "Upcoming Deadlines Count",
+          "apiName": "upcoming_deadlines_count",
+          "type": "Number",
+          "required": "No",
+          "picklistValues": ""
+        },
+        {
+          "fieldLabel": "Last Refreshed At",
+          "apiName": "last_refreshed_at",
+          "type": "Date/Time",
+          "required": "No",
+          "picklistValues": ""
+        }
+      ]
+    },
+    {
+      "label": "Student_Dashboards",
+      "apiName": "student_dashboards",
+      "fields": [
+        {
+          "fieldLabel": "Student User ID",
+          "apiName": "student_user_id",
+          "type": "Lookup (Student_Users)",
+          "required": "Yes",
+          "picklistValues": ""
+        },
+        {
+          "fieldLabel": "Total Tasks",
+          "apiName": "total_tasks",
+          "type": "Number",
+          "required": "No",
+          "picklistValues": ""
+        },
+        {
+          "fieldLabel": "Completed Tasks",
+          "apiName": "completed_tasks",
+          "type": "Number",
+          "required": "No",
+          "picklistValues": ""
+        },
+        {
+          "fieldLabel": "Upcoming Deadlines Count",
+          "apiName": "upcoming_deadlines_count",
+          "type": "Number",
+          "required": "No",
+          "picklistValues": ""
+        },
+        {
+          "fieldLabel": "Next Deadline At",
+          "apiName": "next_deadline_at",
+          "type": "Date/Time",
+          "required": "No",
+          "picklistValues": ""
+        },
+        {
+          "fieldLabel": "Advisors Count",
+          "apiName": "advisors_count",
+          "type": "Number",
+          "required": "No",
+          "picklistValues": ""
+        },
+        {
+          "fieldLabel": "Application Count",
+          "apiName": "application_count",
+          "type": "Number",
+          "required": "No",
+          "picklistValues": ""
+        },
+        {
+          "fieldLabel": "Student Visible Publish Count",
+          "apiName": "student_visible_publish_count",
+          "type": "Number",
+          "required": "No",
+          "picklistValues": ""
+        },
+        {
+          "fieldLabel": "Last Refreshed At",
+          "apiName": "last_refreshed_at",
+          "type": "Date/Time",
+          "required": "No",
+          "picklistValues": ""
+        }
+      ]
+    },
+    {
+      "label": "Student_Advisor_Access",
+      "apiName": "student_advisor_access",
+      "fields": [
+        {
+          "fieldLabel": "Student Contact ID",
+          "apiName": "student_contact_id",
+          "type": "Lookup (Contact)",
+          "required": "Yes",
+          "picklistValues": ""
+        },
+        {
+          "fieldLabel": "Advisor Contact ID",
+          "apiName": "advisor_contact_id",
+          "type": "Lookup (Contact)",
+          "required": "Yes",
+          "picklistValues": ""
+        },
+        {
+          "fieldLabel": "Company Account ID",
+          "apiName": "company_account_id",
+          "type": "Lookup (Account)",
+          "required": "No",
+          "picklistValues": ""
+        },
+        {
+          "fieldLabel": "Can View",
+          "apiName": "can_view",
+          "type": "Checkbox",
+          "required": "No",
+          "picklistValues": ""
+        },
+        {
+          "fieldLabel": "Can Edit Tasks",
+          "apiName": "can_edit_tasks",
+          "type": "Checkbox",
+          "required": "No",
+          "picklistValues": ""
+        },
+        {
+          "fieldLabel": "Can Edit College List",
+          "apiName": "can_edit_college_list",
+          "type": "Checkbox",
+          "required": "No",
+          "picklistValues": ""
+        },
+        {
+          "fieldLabel": "Can View Essay AI",
+          "apiName": "can_view_essay_ai",
+          "type": "Checkbox",
+          "required": "No",
+          "picklistValues": ""
+        }
+      ]
+    },
+    {
+      "label": "Object_Access_Scope",
+      "apiName": "object_access_scope",
+      "fields": [
+        {
+          "fieldLabel": "Student Contact ID",
+          "apiName": "student_contact_id",
+          "type": "Lookup (Contact)",
+          "required": "Yes",
+          "picklistValues": ""
+        },
+        {
+          "fieldLabel": "Actor Contact ID",
+          "apiName": "actor_contact_id",
+          "type": "Lookup (Contact)",
+          "required": "Yes",
+          "picklistValues": ""
+        },
+        {
+          "fieldLabel": "Object API",
+          "apiName": "object_api",
+          "type": "Text",
+          "required": "Yes",
+          "picklistValues": ""
+        },
+        {
+          "fieldLabel": "Permission",
+          "apiName": "permission",
+          "type": "Picklist (Single)",
+          "required": "Yes",
+          "picklistValues": "`view`, `edit`"
+        },
+        {
+          "fieldLabel": "Scope Rule JSON",
+          "apiName": "scope_rule_json",
+          "type": "Text Area (Long)",
+          "required": "No",
+          "picklistValues": ""
+        }
+      ]
+    }
+  ]
+}

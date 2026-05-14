@@ -1,0 +1,626 @@
+{
+  "checklistPath": "C:\\Users\\19496\\Downloads\\aiSaas\\college-application-crm\\md\\cloudcc_onboarding_field_checklist.md",
+  "generatedAt": "2026-03-25T20:24:58.950Z",
+  "sections": [
+    {
+      "label": "0) Dependency Rule",
+      "apiName": "0) Dependency Rule",
+      "fields": []
+    },
+    {
+      "label": "0.1) Per-Field Creation Steps",
+      "apiName": "Checklist",
+      "fields": []
+    },
+    {
+      "label": "Contact",
+      "apiName": "Contact",
+      "fields": [
+        {
+          "fieldLabel": "Intended Major",
+          "apiName": "intended_major",
+          "type": "Picklist (Single)",
+          "required": "No",
+          "picklistValues": "`computer-science`, `engineering`, `business`, `medicine`, `psychology`, `other`",
+          "notes": "Step3 dropdown"
+        },
+        {
+          "fieldLabel": "Career Goals",
+          "apiName": "career_goals",
+          "type": "Text Area",
+          "required": "No",
+          "picklistValues": "—",
+          "notes": "Stored from Step3 backend"
+        },
+        {
+          "fieldLabel": "Academic Interests",
+          "apiName": "academic_interests",
+          "type": "Text",
+          "required": "No",
+          "picklistValues": "`stem`, `arts`, `business`, `social`, `health`, `education`",
+          "notes": "Stored as comma-separated CSV from Step3"
+        },
+        {
+          "fieldLabel": "Preferred Locations",
+          "apiName": "preferred_locations",
+          "type": "Text",
+          "required": "No",
+          "picklistValues": "`urban`, `suburban`, `rural`",
+          "notes": "Stored as comma-separated CSV from Step3"
+        },
+        {
+          "fieldLabel": "Budget Range",
+          "apiName": "budget_range",
+          "type": "Number",
+          "required": "No",
+          "picklistValues": "—",
+          "notes": "Slider value (e.g., 30000)"
+        },
+        {
+          "fieldLabel": "Email Notifications",
+          "apiName": "email_notifications",
+          "type": "Text",
+          "required": "No",
+          "picklistValues": "`application_deadlines`, `new_matches`, `advisor_messages`, `weekly_digest`",
+          "notes": "Stored as comma-separated CSV from Step4"
+        },
+        {
+          "fieldLabel": "Share With Advisor",
+          "apiName": "share_with_advisor",
+          "type": "Checkbox",
+          "required": "No",
+          "picklistValues": "—",
+          "notes": "Step4 privacy"
+        },
+        {
+          "fieldLabel": "Agree Terms At",
+          "apiName": "agree_terms_at",
+          "type": "Date/Time",
+          "required": "No",
+          "picklistValues": "—",
+          "notes": "Step4 terms (`agreeToTerms=true` sets current time)"
+        },
+        {
+          "fieldLabel": "Onboarding Step1 Completed",
+          "apiName": "onboarding_step1_completed",
+          "type": "Checkbox",
+          "required": "No",
+          "picklistValues": "—",
+          "notes": "Save = complete"
+        },
+        {
+          "fieldLabel": "Onboarding Step2 Completed",
+          "apiName": "onboarding_step2_completed",
+          "type": "Checkbox",
+          "required": "No",
+          "picklistValues": "—",
+          "notes": "Save = complete"
+        },
+        {
+          "fieldLabel": "Onboarding Step3 Completed",
+          "apiName": "onboarding_step3_completed",
+          "type": "Checkbox",
+          "required": "No",
+          "picklistValues": "—",
+          "notes": "Save = complete"
+        },
+        {
+          "fieldLabel": "Onboarding Step4 Completed",
+          "apiName": "onboarding_step4_completed",
+          "type": "Checkbox",
+          "required": "No",
+          "picklistValues": "—",
+          "notes": "Save = complete"
+        },
+        {
+          "fieldLabel": "Onboarding Last Updated",
+          "apiName": "onboarding_last_updated",
+          "type": "Date/Time",
+          "required": "No",
+          "picklistValues": "—",
+          "notes": "Updated on save"
+        }
+      ]
+    },
+    {
+      "label": "Student_Profiles",
+      "apiName": "student_profiles",
+      "fields": [
+        {
+          "fieldLabel": "Contact ID",
+          "apiName": "contact_id",
+          "type": "Lookup (Contact)",
+          "required": "Yes",
+          "picklistValues": "—",
+          "notes": "Dependency: Contact must exist"
+        },
+        {
+          "fieldLabel": "School Name",
+          "apiName": "school_name",
+          "type": "Text",
+          "required": "No",
+          "picklistValues": "—",
+          "notes": "Step1"
+        },
+        {
+          "fieldLabel": "Current Grade",
+          "apiName": "current_grade",
+          "type": "Picklist (Single)",
+          "required": "No",
+          "picklistValues": "`grade-9`, `grade-10`, `grade-11`, `grade-12`, `undergrad-1`, `undergrad-2`, `undergrad-3`, `undergrad-4`",
+          "notes": "Stored in CloudCC as labels (e.g., `9th Grade`)"
+        },
+        {
+          "fieldLabel": "Graduation Year",
+          "apiName": "graduation_year",
+          "type": "Number",
+          "required": "No",
+          "picklistValues": "—",
+          "notes": "Step1"
+        },
+        {
+          "fieldLabel": "School Location",
+          "apiName": "school_location",
+          "type": "Text",
+          "required": "No",
+          "picklistValues": "—",
+          "notes": "Step1"
+        },
+        {
+          "fieldLabel": "GPA",
+          "apiName": "gpa",
+          "type": "Number",
+          "required": "No",
+          "picklistValues": "—",
+          "notes": "Step2"
+        },
+        {
+          "fieldLabel": "GPA Scale",
+          "apiName": "gpa_scale",
+          "type": "Picklist (Single)",
+          "required": "No",
+          "picklistValues": "`4.0 Scale`, `5.0 Scale`, `100 Point Scale`, `Other`",
+          "notes": "Step2"
+        },
+        {
+          "fieldLabel": "Weighted GPA",
+          "apiName": "weighted_gpa",
+          "type": "Number",
+          "required": "No",
+          "picklistValues": "—",
+          "notes": "Step2"
+        },
+        {
+          "fieldLabel": "Class Rank",
+          "apiName": "class_rank",
+          "type": "Number",
+          "required": "No",
+          "picklistValues": "—",
+          "notes": "Step2"
+        },
+        {
+          "fieldLabel": "Class Size",
+          "apiName": "class_size",
+          "type": "Number",
+          "required": "No",
+          "picklistValues": "—",
+          "notes": "Step2"
+        },
+        {
+          "fieldLabel": "SAT Total",
+          "apiName": "sat_score",
+          "type": "Number",
+          "required": "No",
+          "picklistValues": "—",
+          "notes": "Step2 (`satTotal`)"
+        },
+        {
+          "fieldLabel": "SAT Math",
+          "apiName": "sat_math",
+          "type": "Number",
+          "required": "No",
+          "picklistValues": "—",
+          "notes": "Step2"
+        },
+        {
+          "fieldLabel": "SAT RW",
+          "apiName": "sat_verbal",
+          "type": "Number",
+          "required": "No",
+          "picklistValues": "—",
+          "notes": "Step2 (`satRW`)"
+        },
+        {
+          "fieldLabel": "ACT Composite",
+          "apiName": "act_score",
+          "type": "Number",
+          "required": "No",
+          "picklistValues": "—",
+          "notes": "Step2 (`actComposite`)"
+        },
+        {
+          "fieldLabel": "ACT English",
+          "apiName": "act_english",
+          "type": "Number",
+          "required": "No",
+          "picklistValues": "—",
+          "notes": "Step2"
+        },
+        {
+          "fieldLabel": "ACT Math",
+          "apiName": "act_math",
+          "type": "Number",
+          "required": "No",
+          "picklistValues": "—",
+          "notes": "Step2"
+        },
+        {
+          "fieldLabel": "ACT Reading",
+          "apiName": "act_reading",
+          "type": "Number",
+          "required": "No",
+          "picklistValues": "—",
+          "notes": "Step2"
+        },
+        {
+          "fieldLabel": "ACT Science",
+          "apiName": "act_science",
+          "type": "Number",
+          "required": "No",
+          "picklistValues": "—",
+          "notes": "Step2"
+        },
+        {
+          "fieldLabel": "Honors Courses",
+          "apiName": "honors_courses",
+          "type": "Number",
+          "required": "No",
+          "picklistValues": "—",
+          "notes": "Step2"
+        },
+        {
+          "fieldLabel": "IB Program Type",
+          "apiName": "ib_program_type",
+          "type": "Picklist (Single)",
+          "required": "No",
+          "picklistValues": "`none`, `diploma`, `certificate`, `career`",
+          "notes": "Step2"
+        },
+        {
+          "fieldLabel": "Personal Statement",
+          "apiName": "personal_statement",
+          "type": "Rich Text",
+          "required": "No",
+          "picklistValues": "—",
+          "notes": "Step4"
+        },
+        {
+          "fieldLabel": "Special Circumstances",
+          "apiName": "special_circumstances",
+          "type": "Rich Text",
+          "required": "No",
+          "picklistValues": "—",
+          "notes": "Step4"
+        },
+        {
+          "fieldLabel": "Languages Spoken",
+          "apiName": "languages_spoken",
+          "type": "Text",
+          "required": "No",
+          "picklistValues": "—",
+          "notes": "Step4 (`languagesText`)"
+        },
+        {
+          "fieldLabel": "Interests & Hobbies",
+          "apiName": "interests_hobbies",
+          "type": "Text",
+          "required": "No",
+          "picklistValues": "—",
+          "notes": "Step4 (`interests`)"
+        },
+        {
+          "fieldLabel": "Extracurriculars",
+          "apiName": "extracurriculars",
+          "type": "Rich Text",
+          "required": "No",
+          "picklistValues": "—",
+          "notes": "Queried by onboarding profile load (ensure field exists)"
+        }
+      ]
+    },
+    {
+      "label": "Student_AP_Courses",
+      "apiName": "student_ap_courses",
+      "fields": [
+        {
+          "fieldLabel": "Student Profile ID",
+          "apiName": "student_profile_id",
+          "type": "Lookup (Student_Profiles)",
+          "required": "Yes",
+          "picklistValues": "—",
+          "notes": "Create/confirm lookup first"
+        },
+        {
+          "fieldLabel": "Course Name",
+          "apiName": "course_name",
+          "type": "Picklist (Single)",
+          "required": "Yes",
+          "picklistValues": "`calc_ab`, `calc_bc`, `statistics`, `precalculus`, `physics_1`, `physics_2`, `physics_c_mech`, `physics_c_em`, `chemistry`, `biology`, `environmental`, `english_lang`, `english_lit`, `us_history`, `world_history`, `european_history`, `us_government`, `comparative_government`, `human_geography`, `econ_macro`, `econ_micro`, `cs_a`, `cs_principles`, `spanish_lang`, `spanish_lit`, `french_lang`, `german_lang`, `italian_lang`, `chinese_lang`, `japanese_lang`, `latin`, `art_history`, `studio_art_2d`, `studio_art_3d`, `studio_art_drawing`, `music_theory`, `psychology`, `research`, `seminar`",
+          "notes": "From Step2 AP subjects"
+        },
+        {
+          "fieldLabel": "Course Code",
+          "apiName": "course_code",
+          "type": "Text",
+          "required": "No",
+          "picklistValues": "—",
+          "notes": "Stored = `apCourses[].subject` (same as course name)"
+        },
+        {
+          "fieldLabel": "Course Year",
+          "apiName": "course_year",
+          "type": "Picklist (Single)",
+          "required": "No",
+          "picklistValues": "`9th`, `10th`, `11th`, `12th`",
+          "notes": "From `apCourses[].year`"
+        },
+        {
+          "fieldLabel": "Course Grade",
+          "apiName": "course_grade",
+          "type": "Picklist (Single)",
+          "required": "No",
+          "picklistValues": "`A+`, `A`, `A-`, `B+`, `B`, `B-`, `C+`, `C`, `C-`, `D`, `F`, `P`, `IP`",
+          "notes": "From `apCourses[].grade`"
+        },
+        {
+          "fieldLabel": "Score",
+          "apiName": "score",
+          "type": "Number",
+          "required": "No",
+          "picklistValues": "`5`, `4`, `3`, `2`, `1`",
+          "notes": "“Not taken yet” = empty"
+        }
+      ]
+    },
+    {
+      "label": "Student_IB_Courses",
+      "apiName": "student_ib_courses",
+      "fields": [
+        {
+          "fieldLabel": "Student Profile ID",
+          "apiName": "student_profile_id",
+          "type": "Lookup (Student_Profiles)",
+          "required": "Yes",
+          "picklistValues": "—",
+          "notes": "Create/confirm lookup first"
+        },
+        {
+          "fieldLabel": "Subject Group",
+          "apiName": "subject_group",
+          "type": "Picklist (Single)",
+          "required": "No",
+          "picklistValues": "`group1`, `group2`, `group3`, `group4`, `group5`, `group6`",
+          "notes": "Step2 IB group"
+        },
+        {
+          "fieldLabel": "Course Name",
+          "apiName": "course_name",
+          "type": "Picklist (Single)",
+          "required": "Yes",
+          "picklistValues": "**Group 1**: `english_lit`, `english_lang_lit`, `chinese_lit`, `spanish_lit`, `french_lit`, `german_lit`<br>**Group 2**: `english_b`, `spanish_b`, `french_b`, `german_b`, `chinese_b`, `japanese_b`, `italian_b`, `arabic_b`, `spanish_ab`, `french_ab`, `mandarin_ab`<br>**Group 3**: `history`, `geography`, `economics`, `business`, `psychology`, `philosophy`, `anthropology`, `global_politics`, `itgs`<br>**Group 4**: `biology`, `chemistry`, `physics`, `environmental`, `computer_science`, `design_technology`, `sports_science`<br>**Group 5**: `math_aa_hl`, `math_aa_sl`, `math_ai_hl`, `math_ai_sl`<br>**Group 6**: `visual_arts`, `music`, `theatre`, `film`, `dance`",
+          "notes": "From Step2 IB subjects"
+        },
+        {
+          "fieldLabel": "Level",
+          "apiName": "level",
+          "type": "Picklist (Single)",
+          "required": "No",
+          "picklistValues": "`HL`, `SL`",
+          "notes": "Step2 IB level"
+        },
+        {
+          "fieldLabel": "Predicted Grade",
+          "apiName": "predicted_grade",
+          "type": "Picklist (Single)",
+          "required": "No",
+          "picklistValues": "`7`, `6`, `5`, `4`, `3`, `2`, `1`",
+          "notes": "“Not available” = empty"
+        },
+        {
+          "fieldLabel": "Final Grade",
+          "apiName": "final_grade",
+          "type": "Picklist (Single)",
+          "required": "No",
+          "picklistValues": "`7`, `6`, `5`, `4`, `3`, `2`, `1`",
+          "notes": "“Not taken yet” = empty"
+        },
+        {
+          "fieldLabel": "Course Year",
+          "apiName": "course_year",
+          "type": "Picklist (Single)",
+          "required": "No",
+          "picklistValues": "`year1`, `year2`",
+          "notes": "Step2 IB year"
+        }
+      ]
+    },
+    {
+      "label": "Student_Activities",
+      "apiName": "student_activities",
+      "fields": [
+        {
+          "fieldLabel": "Student Profile ID",
+          "apiName": "student_profile_id",
+          "type": "Lookup (Student_Profiles)",
+          "required": "Yes",
+          "picklistValues": "—",
+          "notes": "Create/confirm lookup first"
+        },
+        {
+          "fieldLabel": "Activity Name",
+          "apiName": "activity_name",
+          "type": "Text",
+          "required": "No",
+          "picklistValues": "—",
+          "notes": "From `activities[].name`"
+        },
+        {
+          "fieldLabel": "Activity Type",
+          "apiName": "activity_type",
+          "type": "Picklist (Single)",
+          "required": "No",
+          "picklistValues": "`academic`, `athletics`, `arts`, `community_service`, `leadership`, `work`, `internship`, `cultural`, `stem`, `debate`, `journalism`, `religious`, `other`",
+          "notes": "From Step4 category"
+        },
+        {
+          "fieldLabel": "Role",
+          "apiName": "role",
+          "type": "Text",
+          "required": "No",
+          "picklistValues": "—",
+          "notes": "From `activities[].position`"
+        },
+        {
+          "fieldLabel": "Duration",
+          "apiName": "duration_text",
+          "type": "Text",
+          "required": "No",
+          "picklistValues": "—",
+          "notes": "From `activities[].duration`"
+        },
+        {
+          "fieldLabel": "Hours Per Week",
+          "apiName": "hours_per_week",
+          "type": "Number",
+          "required": "No",
+          "picklistValues": "—",
+          "notes": "From `activities[].hoursPerWeek`"
+        },
+        {
+          "fieldLabel": "Weeks Per Year",
+          "apiName": "weeks_per_year",
+          "type": "Number",
+          "required": "No",
+          "picklistValues": "—",
+          "notes": "From `activities[].weeksPerYear`"
+        },
+        {
+          "fieldLabel": "Description",
+          "apiName": "description",
+          "type": "Text Area",
+          "required": "No",
+          "picklistValues": "—",
+          "notes": "From `activities[].description`"
+        }
+      ]
+    },
+    {
+      "label": "Student_Work_Experience",
+      "apiName": "student_work_experience",
+      "fields": [
+        {
+          "fieldLabel": "Student Profile ID",
+          "apiName": "student_profile_id",
+          "type": "Lookup (Student_Profiles)",
+          "required": "Yes",
+          "picklistValues": "—",
+          "notes": "Create/confirm lookup first"
+        },
+        {
+          "fieldLabel": "Company Name",
+          "apiName": "company_name",
+          "type": "Text",
+          "required": "No",
+          "picklistValues": "—",
+          "notes": "From `workExperience[].company`"
+        },
+        {
+          "fieldLabel": "Position",
+          "apiName": "position",
+          "type": "Text",
+          "required": "No",
+          "picklistValues": "—",
+          "notes": "From `workExperience[].position`"
+        },
+        {
+          "fieldLabel": "Duration",
+          "apiName": "duration_text",
+          "type": "Text",
+          "required": "No",
+          "picklistValues": "—",
+          "notes": "From `workExperience[].duration`"
+        },
+        {
+          "fieldLabel": "Hours Per Week",
+          "apiName": "hours_per_week",
+          "type": "Number",
+          "required": "No",
+          "picklistValues": "—",
+          "notes": "From `workExperience[].hoursPerWeek`"
+        },
+        {
+          "fieldLabel": "Description",
+          "apiName": "description",
+          "type": "Text Area",
+          "required": "No",
+          "picklistValues": "—",
+          "notes": "From `workExperience[].description`"
+        }
+      ]
+    },
+    {
+      "label": "Student_Awards_Honors",
+      "apiName": "student_awards_honors",
+      "fields": [
+        {
+          "fieldLabel": "Student Profile ID",
+          "apiName": "student_profile_id",
+          "type": "Lookup (Student_Profiles)",
+          "required": "Yes",
+          "picklistValues": "—",
+          "notes": "Create/confirm lookup first"
+        },
+        {
+          "fieldLabel": "Award Name",
+          "apiName": "award_name",
+          "type": "Text",
+          "required": "Yes",
+          "picklistValues": "—",
+          "notes": "From `awards[].name`"
+        },
+        {
+          "fieldLabel": "Awarding Organization",
+          "apiName": "awarding_organization",
+          "type": "Text",
+          "required": "No",
+          "picklistValues": "—",
+          "notes": "From `awards[].organization`"
+        },
+        {
+          "fieldLabel": "Award Date",
+          "apiName": "award_date",
+          "type": "Date",
+          "required": "No",
+          "picklistValues": "—",
+          "notes": "From `awards[].date`"
+        },
+        {
+          "fieldLabel": "Award Level",
+          "apiName": "award_level",
+          "type": "Text",
+          "required": "No",
+          "picklistValues": "—",
+          "notes": "From `awards[].level`"
+        },
+        {
+          "fieldLabel": "Description",
+          "apiName": "description",
+          "type": "Text Area",
+          "required": "No",
+          "picklistValues": "—",
+          "notes": "From `awards[].description`"
+        }
+      ]
+    }
+  ]
+}

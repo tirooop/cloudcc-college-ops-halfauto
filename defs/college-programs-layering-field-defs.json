@@ -1,0 +1,44 @@
+{
+  "generatedAt": "2026-04-18T00:00:00.000Z",
+  "description": "Layered program model for demo-safe CloudCC rollout. Apply to college_programs before enabling category-filtered UI paths.",
+  "sections": [
+    {
+      "label": "College Programs",
+      "apiName": "college_programs",
+      "fields": [
+        {
+          "fieldLabel": "Program Category",
+          "apiName": "program_category",
+          "type": "Picklist",
+          "required": "No",
+          "picklistValues": "Computer Science\nData Science\nEngineering\nBusiness\nEconomics\nBiology\nPsychology\nDesign\nMedia\nMathematics\nEducation\nHealth Sciences\nOther",
+          "notes": "Control-layer category only. Do not replace program_id lookup with this field."
+        },
+        {
+          "fieldLabel": "Degree Level",
+          "apiName": "degree_level",
+          "type": "Picklist",
+          "required": "No",
+          "picklistValues": "Associate\nBachelor\nMaster\nDoctorate\nCertificate\nOther",
+          "notes": "Optional metadata returned alongside program_name and program_category."
+        },
+        {
+          "fieldLabel": "Program Type",
+          "apiName": "program_type",
+          "type": "Picklist",
+          "required": "No",
+          "picklistValues": "Major\nMinor\nConcentration\nTrack\nCertificate\nOther",
+          "notes": "Optional metadata for filtering and explanation in demo views."
+        },
+        {
+          "fieldLabel": "Description",
+          "apiName": "description",
+          "type": "Long Text",
+          "required": "No",
+          "picklistValues": "",
+          "notes": "Optional free-text description for college detail and program cards."
+        }
+      ]
+    }
+  ]
+}

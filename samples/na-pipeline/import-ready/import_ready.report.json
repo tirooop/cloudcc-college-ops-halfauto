@@ -1,0 +1,29 @@
+{
+  "generatedAt": "2026-04-19T08:04:19.089Z",
+  "stagingDir": "temp-check\\na-pipeline\\current",
+  "outputs": {
+    "collegesOut": "temp-check\\na-pipeline\\import-ready\\colleges_import_ready.csv",
+    "programsOut": "temp-check\\na-pipeline\\import-ready\\college_programs_import_ready.csv",
+    "timelineOut": "temp-check\\na-pipeline\\import-ready\\application_timeline_items_import_ready.csv"
+  },
+  "counts": {
+    "collegesImport": 6479,
+    "programsImport": 227,
+    "timelineImport": 7592,
+    "placeholderTimelineRows": 6144,
+    "unresolvedSchoolLookup": 0,
+    "unresolvedProgramLookup": 0,
+    "unresolvedProgramCollegeLookup": 0,
+    "schoolUniverseTotal": 6479,
+    "northAmericaUndergradTotal": 6478,
+    "timelineCoveredTotal": 6479,
+    "schoolsMissingTimeline": 0,
+    "canadaSchoolCount": 157,
+    "canadaCoveredCount": 157,
+    "officialSourceDerivedSchoolCount": 0,
+    "officialSourceFallbackSchoolCount": 6144
+  },
+  "unresolvedSchools": [],
+  "unresolvedPrograms": [],
+  "unresolvedProgramRows": []
+}

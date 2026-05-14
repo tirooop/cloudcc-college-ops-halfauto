@@ -1,0 +1,84 @@
+﻿{
+  "generatedAt": "2026-03-29T00:00:00.000Z",
+  "description": "Phase 1: create only these Colleges fields if missing, then import tmp/scorecard_staging_full.csv (6322 rows). Ownership from API maps to college_type in a separate ETL step.",
+  "sections": [
+    {
+      "label": "Colleges",
+      "apiName": "colleges",
+      "fields": [
+        {
+          "fieldLabel": "College External ID",
+          "apiName": "college_external_id",
+          "type": "Text",
+          "required": "No",
+          "picklistValues": "",
+          "notes": "Scorecard school id / IPEDS UNITID; upsert key for imports"
+        },
+        {
+          "fieldLabel": "City",
+          "apiName": "city",
+          "type": "Text",
+          "required": "No",
+          "picklistValues": "",
+          "notes": "school.city from Scorecard"
+        },
+        {
+          "fieldLabel": "State",
+          "apiName": "state",
+          "type": "Text",
+          "required": "No",
+          "picklistValues": "",
+          "notes": "US state abbreviation"
+        },
+        {
+          "fieldLabel": "Website",
+          "apiName": "website",
+          "type": "Text",
+          "required": "No",
+          "picklistValues": "",
+          "notes": "school.school_url"
+        },
+        {
+          "fieldLabel": "Enrollment",
+          "apiName": "enrollment",
+          "type": "Number",
+          "required": "No",
+          "picklistValues": "",
+          "notes": "latest.student.size"
+        },
+        {
+          "fieldLabel": "Ranking National",
+          "apiName": "ranking_national",
+          "type": "Number",
+          "required": "No",
+          "picklistValues": "",
+          "notes": "latest.rankings.us_news_rank when present"
+        },
+        {
+          "fieldLabel": "Mapping Version",
+          "apiName": "mapping_version",
+          "type": "Text",
+          "required": "No",
+          "picklistValues": "",
+          "notes": "ETL mapping version tag from scorecard staging"
+        },
+        {
+          "fieldLabel": "Source API",
+          "apiName": "source_api",
+          "type": "Text",
+          "required": "No",
+          "picklistValues": "",
+          "notes": "Original data source identifier"
+        },
+        {
+          "fieldLabel": "Fetched At",
+          "apiName": "fetched_at",
+          "type": "Date/Time",
+          "required": "No",
+          "picklistValues": "",
+          "notes": "Ingest fetch timestamp"
+        }
+      ]
+    }
+  ]
+}

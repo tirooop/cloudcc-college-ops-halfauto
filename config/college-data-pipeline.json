@@ -1,0 +1,114 @@
+{
+  "pipelineName": "college-data-pipeline",
+  "setupBase": "https://global-gw.cloudcc.com",
+  "auth": {
+    "statePath": "temp-check/cloudcc-storage-state.ci.json",
+    "tokenEnv": "CLOUDCC_ACCESS_TOKEN",
+    "storageStateJsonEnv": "CLOUDCC_STORAGE_STATE_JSON",
+    "storageStateBase64Env": "CLOUDCC_STORAGE_STATE_BASE64"
+  },
+  "inputs": {
+    "alignInputs": [
+      "college_admissions_info_mapping_template.csv",
+      "timeline_college_program_mapping_template.csv"
+    ],
+    "baseMerged": "public/data/merged_colleges.csv",
+    "fillSources": [
+      "public/data/colleges_fallback.csv",
+      "collegelist/Most-Recent-Cohorts-Institution.csv",
+      "college_admissions_info_mapping_template.csv",
+      "public/data/colleges_fallback_narrow.csv",
+      "tmp/merged_colleges.csv"
+    ],
+    "currentCloudccExport": "tmp/cloudcc_current_colleges.csv",
+    "runV6Dir": "tmp/run_v6",
+    "timelineTemplate": "timeline_college_program_mapping_template.csv",
+    "programTemplate": "timeline_college_program_mapping_template.csv",
+    "fullSchoolUniverseCsv": "TODO_PATH/full-school-universe.csv",
+    "canadaImportCsv": "temp-check/canada/canada-schools.import.csv",
+    "canadaDeadlineTemplate": "docs/canada-deadline-mapping-template.csv",
+    "aliasRegistryCsv": "temp-check/school-alias-registry.csv",
+    "sourcePriorityRulesCsv": "temp-check/source-priority-rules.csv",
+    "demoTimelineCsv": "temp-check/demo-timeline-events-2026-04-18.csv"
+  },
+  "outputs": {
+    "alignedMergedCsv": "tmp/merged_colleges.csv",
+    "alignedReportJson": "tmp/merged_colleges_report.json",
+    "enrichedCsv": "tmp/merged_colleges_enriched.csv",
+    "enrichedReportJson": "tmp/merged_colleges_enriched_report.json",
+    "enrichedMissingCsv": "tmp/merged_colleges_missing.csv",
+    "mergedV7Csv": "tmp/merged_colleges_v7.csv",
+    "mergedV7ReportJson": "tmp/merged_colleges_v7_report.json",
+    "mergedV7ConflictsCsv": "tmp/merged_colleges_v7_conflicts.csv",
+    "mergedV7TimelineRollupCsv": "tmp/merged_colleges_v7_timeline_rollup.csv",
+    "cloudccUpdatesCsv": "tmp/merged_colleges_v7_updates_for_cloudcc.csv",
+    "cloudccInsertsCsv": "tmp/merged_colleges_v7_inserts_for_cloudcc.csv",
+    "timelineImportCsv": "tmp/merged_colleges_v7_timeline_for_import.csv",
+    "admissionsImportCsv": "tmp/merged_colleges_v7_admissions_for_import.csv",
+    "writebackReportJson": "tmp/merged_colleges_v7_writeback_report.json",
+    "programImportCsv": "tmp/college_programs_for_import.csv",
+    "programReportJson": "tmp/college_programs_for_import.report.json",
+    "timelineCrawlCsv": "tmp/application_timeline_items_for_import.csv",
+    "timelineCrawlReportJson": "tmp/application_timeline_items_for_import.report.json",
+    "canadaTimelineCsv": "tmp/canada_timeline_events_for_import.csv",
+    "canadaTimelineReportJson": "tmp/canada_timeline_events_for_import.report.json",
+    "sourceRegistryCsv": "temp-check/na-pipeline/source_registry.csv",
+    "sourceRegistryReportJson": "temp-check/na-pipeline/source_registry.report.json",
+    "naStagingCurrentDir": "temp-check/na-pipeline/current",
+    "naStagingLatestDir": "temp-check/na-pipeline/latest",
+    "naStagingReportJson": "temp-check/na-pipeline/current/staging.report.json",
+    "naStagingDiffReportJson": "temp-check/na-pipeline/diff.report.json",
+    "naStagingDiffSummaryMd": "temp-check/na-pipeline/diff.summary.md",
+    "naStagingSnapshotReportJson": "temp-check/na-pipeline/snapshot.report.json",
+    "naCollegeLookupCsv": "temp-check/na-pipeline/college_id_lookup.csv",
+    "naCollegeLookupReportJson": "temp-check/na-pipeline/college_id_lookup.report.json",
+    "naProgramLookupCsv": "temp-check/na-pipeline/program_id_lookup.csv",
+    "naProgramLookupReportJson": "temp-check/na-pipeline/program_id_lookup.report.json",
+    "naCollegesImportReadyCsv": "temp-check/na-pipeline/import-ready/colleges_import_ready.csv",
+    "naProgramsImportReadyCsv": "temp-check/na-pipeline/import-ready/college_programs_import_ready.csv",
+    "naTimelineImportReadyCsv": "temp-check/na-pipeline/import-ready/application_timeline_items_import_ready.csv",
+    "naImportReadyReportJson": "temp-check/na-pipeline/import-ready/import_ready.report.json",
+    "baselineDir": "tmp/import-baselines",
+    "pipelineReportJson": "temp-check/college-data-pipeline-report.json",
+    "pipelineSummaryMd": "temp-check/college-data-pipeline-summary.md"
+  },
+  "imports": {
+    "colleges": {
+      "enabled": true,
+      "executeEnabled": true,
+      "csvPath": "tmp/merged_colleges_v7_updates_for_cloudcc.csv",
+      "insertCsvPath": "tmp/merged_colleges_v7_inserts_for_cloudcc.csv",
+      "objectApi": "colleges",
+      "keyField": "college_external_id[College External ID]",
+      "requiredFields": [
+        "college_external_id[College External ID]",
+        "college_name[College Name]"
+      ]
+    },
+    "college_programs": {
+      "enabled": false,
+      "executeEnabled": false,
+      "csvPath": "tmp/college_programs_for_import.csv",
+      "objectApi": "college_programs",
+      "keyField": "program_name",
+      "requiredFields": [
+        "college_id",
+        "program_name"
+      ]
+    },
+    "application_timeline_items": {
+      "enabled": false,
+      "executeEnabled": false,
+      "csvPath": "tmp/application_timeline_items_for_import.csv",
+      "objectApi": "application_timeline_items",
+      "keyField": "event_title",
+      "requiredFields": [
+        "college_id",
+        "timeline_type",
+        "event_type",
+        "event_title",
+        "event_date"
+      ]
+    }
+  }
+}

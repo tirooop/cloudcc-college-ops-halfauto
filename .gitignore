@@ -1,0 +1,27 @@
+# Secrets and local auth state
+*.pem
+*.key
+*.p12
+*.pfx
+*.crt
+*.cer
+.env.local
+.env.*.local
+cloudcc-cli.config.js
+cloudcc-storage-state.json
+cloudcc-storage-state.ci.json
+.cloudcc-cache.json
+
+# Runtime outputs
+temp-check/
+tmp/
+node_modules/
+dist/
+coverage/
+
+# OS/editor
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+

@@ -1,0 +1,387 @@
+{
+  "generatedAt": "2026-04-16T10:40:26.906Z",
+  "defsPath": "md\\fieldnameapi\\company-billing-field-defs.json",
+  "statePath": "temp-check\\cloudcc-storage-state.json",
+  "setupBase": "https://global-gw.cloudcc.com",
+  "objectListPath": "/ccsetup/api/customObject/list",
+  "objectFetchOk": true,
+  "objectFetchStatus": 200,
+  "objectFetchError": null,
+  "totals": {
+    "defsObjects": 4,
+    "existingObjects": 4,
+    "missingObjects": 0
+  },
+  "objectsByDefs": [
+    {
+      "objectApi": "consulting_firms",
+      "label": "Consulting Firms",
+      "hasDefs": true,
+      "defsFieldCount": 11,
+      "exists": true,
+      "objid": "20267A912BE07B6ELCMX",
+      "prefix": "a13",
+      "layoutId": ""
+    },
+    {
+      "objectApi": "order_items",
+      "label": "Order Items",
+      "hasDefs": true,
+      "defsFieldCount": 7,
+      "exists": true,
+      "objid": "2026F151AE5E39AuGwgs",
+      "prefix": "a42",
+      "layoutId": ""
+    },
+    {
+      "objectApi": "orders",
+      "label": "Orders",
+      "hasDefs": true,
+      "defsFieldCount": 11,
+      "exists": true,
+      "objid": "202660FF8203DD1VmMEO",
+      "prefix": "a43",
+      "layoutId": ""
+    },
+    {
+      "objectApi": "subscriptions",
+      "label": "Subscriptions",
+      "hasDefs": true,
+      "defsFieldCount": 9,
+      "exists": true,
+      "objid": "20269F8D85CB884UScxN",
+      "prefix": "a44",
+      "layoutId": ""
+    }
+  ],
+  "cloudObjectsRaw": [
+    {
+      "objectApi": "advisor_dashboards",
+      "objectApiNorm": "advisor_dashboards",
+      "label": "Advisor Dashboards",
+      "objid": "20269CF0C9C3B68qv2oc",
+      "prefix": "a37",
+      "layoutId": ""
+    },
+    {
+      "objectApi": "ai_college_report_items",
+      "objectApiNorm": "ai_college_report_items",
+      "label": "AI College Report Items",
+      "objid": "2026CBC10DE3EDA9pzgF",
+      "prefix": "a39",
+      "layoutId": ""
+    },
+    {
+      "objectApi": "ai_college_reports",
+      "objectApiNorm": "ai_college_reports",
+      "label": "AI College Reports",
+      "objid": "2026FDA7DFFF81FUvpSW",
+      "prefix": "a38",
+      "layoutId": ""
+    },
+    {
+      "objectApi": "application_essays",
+      "objectApiNorm": "application_essays",
+      "label": "Application Essays",
+      "objid": "202646BDFD45918fyHmB",
+      "prefix": "a20",
+      "layoutId": ""
+    },
+    {
+      "objectApi": "application_timeline_items",
+      "objectApiNorm": "application_timeline_items",
+      "label": "Application Timeline Items",
+      "objid": "20263C74F7C56AB48KJQ",
+      "prefix": "a36",
+      "layoutId": ""
+    },
+    {
+      "objectApi": "application_timelines",
+      "objectApiNorm": "application_timelines",
+      "label": "Application Timelines",
+      "objid": "20260BF05CDB989CLMsx",
+      "prefix": "a21",
+      "layoutId": ""
+    },
+    {
+      "objectApi": "college_match_details",
+      "objectApiNorm": "college_match_details",
+      "label": "College Match Details",
+      "objid": "202625752541C87WK5D2",
+      "prefix": "a23",
+      "layoutId": ""
+    },
+    {
+      "objectApi": "college_match_results",
+      "objectApiNorm": "college_match_results",
+      "label": "College Match Results",
+      "objid": "20264134A95E353M10AS",
+      "prefix": "a22",
+      "layoutId": ""
+    },
+    {
+      "objectApi": "college_programs",
+      "objectApiNorm": "college_programs",
+      "label": "College Programs",
+      "objid": "20266DF82091DB3p8PMe",
+      "prefix": "a05",
+      "layoutId": ""
+    },
+    {
+      "objectApi": "college_recommendation_publish",
+      "objectApiNorm": "college_recommendation_publish",
+      "label": "College Recommendation Publish",
+      "objid": "2026CCB2C5B0895NmSJW",
+      "prefix": "a09",
+      "layoutId": ""
+    },
+    {
+      "objectApi": "publish_items",
+      "objectApiNorm": "publish_items",
+      "label": "College Recommendation Publish Items",
+      "objid": "2026BB06E647392Tkycq",
+      "prefix": "a34",
+      "layoutId": ""
+    },
+    {
+      "objectApi": "colleges",
+      "objectApiNorm": "colleges",
+      "label": "Colleges",
+      "objid": "2026FF3FE3B8B34NpF6a",
+      "prefix": "a04",
+      "layoutId": ""
+    },
+    {
+      "objectApi": "consultant_users",
+      "objectApiNorm": "consultant_users",
+      "label": "Consultant Users",
+      "objid": "2026B0E9A05CBF0tLgi3",
+      "prefix": "a14",
+      "layoutId": ""
+    },
+    {
+      "objectApi": "consulting_firms",
+      "objectApiNorm": "consulting_firms",
+      "label": "Consulting Firms",
+      "objid": "20267A912BE07B6ELCMX",
+      "prefix": "a13",
+      "layoutId": ""
+    },
+    {
+      "objectApi": "data_access_permissions",
+      "objectApiNorm": "data_access_permissions",
+      "label": "Data Access Permissions",
+      "objid": "2026284FD0FCC47yA71g",
+      "prefix": "a17",
+      "layoutId": ""
+    },
+    {
+      "objectApi": "documents",
+      "objectApiNorm": "documents",
+      "label": "Documents",
+      "objid": "202648B932BAE2ExyWzl",
+      "prefix": "a18",
+      "layoutId": ""
+    },
+    {
+      "objectApi": "messages",
+      "objectApiNorm": "messages",
+      "label": "Messages",
+      "objid": "2026468D516C7D13OVrN",
+      "prefix": "a19",
+      "layoutId": ""
+    },
+    {
+      "objectApi": "object_access_scope",
+      "objectApiNorm": "object_access_scope",
+      "label": "Object Access Scope",
+      "objid": "20264DE33C47A05PQDwd",
+      "prefix": "a40",
+      "layoutId": ""
+    },
+    {
+      "objectApi": "order_items",
+      "objectApiNorm": "order_items",
+      "label": "Order Items",
+      "objid": "2026F151AE5E39AuGwgs",
+      "prefix": "a42",
+      "layoutId": ""
+    },
+    {
+      "objectApi": "orders",
+      "objectApiNorm": "orders",
+      "label": "Orders",
+      "objid": "202660FF8203DD1VmMEO",
+      "prefix": "a43",
+      "layoutId": ""
+    },
+    {
+      "objectApi": "payments",
+      "objectApiNorm": "payments",
+      "label": "Payments",
+      "objid": "2026FCD7E292B56xJwmO",
+      "prefix": "a35",
+      "layoutId": ""
+    },
+    {
+      "objectApi": "portal_user",
+      "objectApiNorm": "portal_user",
+      "label": "Portal User",
+      "objid": "2026848C227D052pY6MU",
+      "prefix": "a02",
+      "layoutId": ""
+    },
+    {
+      "objectApi": "recommendation_letters",
+      "objectApiNorm": "recommendation_letters",
+      "label": "Recommendation Letters",
+      "objid": "20262384F20C0C5jeLpt",
+      "prefix": "a24",
+      "layoutId": ""
+    },
+    {
+      "objectApi": "Student_Activities",
+      "objectApiNorm": "student_activities",
+      "label": "Student Activities",
+      "objid": "2026AAA1DB9D81EmIEhj",
+      "prefix": "a29",
+      "layoutId": ""
+    },
+    {
+      "objectApi": "student_ap_courses",
+      "objectApiNorm": "student_ap_courses",
+      "label": "Student AP Courses",
+      "objid": "20268D1B6E5E9FBWDPvx",
+      "prefix": "a30",
+      "layoutId": ""
+    },
+    {
+      "objectApi": "student_applications",
+      "objectApiNorm": "student_applications",
+      "label": "Student Applications",
+      "objid": "20262E6A1F1900EouC2d",
+      "prefix": "a06",
+      "layoutId": ""
+    },
+    {
+      "objectApi": "student_awards_honors",
+      "objectApiNorm": "student_awards_honors",
+      "label": "Student Awards Honors",
+      "objid": "2026FB1D468C870Qg7IJ",
+      "prefix": "a33",
+      "layoutId": ""
+    },
+    {
+      "objectApi": "student_consultant_inquiries",
+      "objectApiNorm": "student_consultant_inquiries",
+      "label": "Student Consultant Inquiries",
+      "objid": "20260FC21414283JZjuk",
+      "prefix": "a25",
+      "layoutId": ""
+    },
+    {
+      "objectApi": "student_consultant_relations",
+      "objectApiNorm": "student_consultant_relations",
+      "label": "Student Consultant Relations",
+      "objid": "2026B0E047A4156x5Hi9",
+      "prefix": "a16",
+      "layoutId": ""
+    },
+    {
+      "objectApi": "student_dashboards",
+      "objectApiNorm": "student_dashboards",
+      "label": "Student Dashboards",
+      "objid": "202661CECE19E5FVXZts",
+      "prefix": "a26",
+      "layoutId": ""
+    },
+    {
+      "objectApi": "student_ib_courses",
+      "objectApiNorm": "student_ib_courses",
+      "label": "Student IB Courses",
+      "objid": "20263E55382687AdVN2h",
+      "prefix": "a31",
+      "layoutId": ""
+    },
+    {
+      "objectApi": "student_my_advisors",
+      "objectApiNorm": "student_my_advisors",
+      "label": "Student My Advisors",
+      "objid": "20263FF15D9025DIwByM",
+      "prefix": "a27",
+      "layoutId": ""
+    },
+    {
+      "objectApi": "student_profiles",
+      "objectApiNorm": "student_profiles",
+      "label": "Student Profiles",
+      "objid": "2026B1F4679D22FZnApP",
+      "prefix": "a15",
+      "layoutId": ""
+    },
+    {
+      "objectApi": "student_work_experience",
+      "objectApiNorm": "student_work_experience",
+      "label": "Student Work Experience",
+      "objid": "2026A1FCD9278A1Gza9g",
+      "prefix": "a32",
+      "layoutId": ""
+    },
+    {
+      "objectApi": "student_advisor_access",
+      "objectApiNorm": "student_advisor_access",
+      "label": "Student_Advisor_Access",
+      "objid": "2026B9804FDC34Cx3o1g",
+      "prefix": "a41",
+      "layoutId": ""
+    },
+    {
+      "objectApi": "subscriptions",
+      "objectApiNorm": "subscriptions",
+      "label": "Subscriptions",
+      "objid": "20269F8D85CB884UScxN",
+      "prefix": "a44",
+      "layoutId": ""
+    },
+    {
+      "objectApi": "task_comments",
+      "objectApiNorm": "task_comments",
+      "label": "Task Comments",
+      "objid": "2026DB449B3B56A5leu2",
+      "prefix": "a11",
+      "layoutId": ""
+    },
+    {
+      "objectApi": "task_template_items",
+      "objectApiNorm": "task_template_items",
+      "label": "Task Template Items",
+      "objid": "2026B9D89DB65B4WAI8g",
+      "prefix": "a08",
+      "layoutId": ""
+    },
+    {
+      "objectApi": "task_templates",
+      "objectApiNorm": "task_templates",
+      "label": "Task Templates",
+      "objid": "202615FBE007721OkK6B",
+      "prefix": "a07",
+      "layoutId": ""
+    },
+    {
+      "objectApi": "tasks",
+      "objectApiNorm": "tasks",
+      "label": "Tasks",
+      "objid": "202695023680766ascMB",
+      "prefix": "a10",
+      "layoutId": ""
+    },
+    {
+      "objectApi": "verification_code",
+      "objectApiNorm": "verification_code",
+      "label": "Verification Code",
+      "objid": "2026C5C3B3AB7BDe8xIH",
+      "prefix": "a28",
+      "layoutId": ""
+    }
+  ]
+}

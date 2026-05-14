@@ -1,159 +1,74 @@
-# CloudCC College Ops Handoff
+# CloudCC Object and Field Automation Handoff
 
-这是一份可转交的 CloudCC 学校数据运维交付包，包含：
+This package is focused on CloudCC object and field automation only.
 
-- 对象 / 字段创建脚本
-- object snapshot / field check / lookup check 脚本
-- 北美学校数据 pipeline 配置
-- 字段定义 JSON
-- 环境变量模板
-- 示例 snapshot / report
-- 配套说明文档
+Included:
 
-## 目录结构
+- Object / field creation scripts
+- Object snapshot / field check / lookup check scripts
+- Field definition JSON
+- Environment variable templates
+- Sample snapshot / report
+- Bilingual documentation in Chinese and English
+- Clear directory structure for handoff and reuse
+
+Not included:
+
+- North America school data pipeline
+- Import-ready school data build flow
+- Deployment packaging workflow
+
+## Quick Start
+
+1. Read [docs/README.zh-CN.md](C:/Users/19496/Downloads/aiSaas/college-application-crm/temp-check/cloudcc-college-ops-handoff-20260513/docs/README.zh-CN.md)
+2. Read [docs/README.en.md](C:/Users/19496/Downloads/aiSaas/college-application-crm/temp-check/cloudcc-college-ops-handoff-20260513/docs/README.en.md)
+3. Fill placeholders in [env/.env.example](C:/Users/19496/Downloads/aiSaas/college-application-crm/temp-check/cloudcc-college-ops-handoff-20260513/env/.env.example) and [env/cloudcc-cli.config.template.js](C:/Users/19496/Downloads/aiSaas/college-application-crm/temp-check/cloudcc-college-ops-handoff-20260513/env/cloudcc-cli.config.template.js)
+4. Run snapshot first
+5. Run dry-run object creation and field creation
+6. Only use `--execute` after validation
+
+## Directory Structure
 
 - `scripts/`
-  CloudCC 相关核心脚本
-- `config/`
-  pipeline 配置
+  Core automation scripts
 - `defs/`
-  对象字段定义 JSON
+  Field definition JSON files
 - `env/`
-  前端 / CloudCC 环境模板
-- `docs/`
-  设计文档和执行说明
+  Environment templates and parameter guide
 - `samples/`
-  示例快照和 report，便于理解产物格式
+  Example snapshot and report files
+- `docs/`
+  Chinese and English usage guides
 
-## 适用场景
+## Core Scripts
 
-这套包主要覆盖 3 类工作：
+- `scripts/object-snapshot.mjs`
+- `scripts/object-create-from-snapshot.mjs`
+- `scripts/field-create-from-snapshot.mjs`
+- `scripts/batch-create-fields.mjs`
+- `scripts/audit-lookup-field-types.mjs`
+- `scripts/lookup-guard-check.mjs`
+- `scripts/prepare-cloudcc-auth.mjs`
 
-1. CloudCC 自定义对象 / 字段核对与批量创建
-2. 学校 / 专业 / timeline 数据的 staging 和 import-ready 生成
-3. 不同环境的 CloudCC 接入参数落地
+## Important Topics Covered
 
-## 建议执行顺序
+- Object creation before field creation
+- Lookup dependency order and non-conflicting creation sequence
+- Checklist and multi-select field handling
+- Picklist value creation in scripts
+- Post-create verification and re-check flow
+- Environment-specific parameters
 
-### 1. 先准备环境
+## Publish Notes
 
-- 安装 Node.js 18+
-- 安装依赖：`npm install`
-- 按 `env/ENV_PARAMETER_GUIDE.md` 填好环境参数
-- 准备 CloudCC 登录态或 access token
+This repository is sanitized.
 
-### 2. 先确认认证
+- No real tenant credentials
+- No real storage state
+- No real CloudCC secrets
+- Only placeholder templates are included
 
-如果走 CI / 脚本环境，优先准备以下任一项：
+For GitHub publishing guidance, see:
 
-- `CLOUDCC_STORAGE_STATE_JSON`
-- `CLOUDCC_STORAGE_STATE_BASE64`
-- `CLOUDCC_ACCESS_TOKEN`
+- [docs/GITHUB_PUBLISH_GUIDE.md](C:/Users/19496/Downloads/aiSaas/college-application-crm/temp-check/cloudcc-college-ops-handoff-20260513/docs/GITHUB_PUBLISH_GUIDE.md)
 
-然后执行：
-
-```bash
-node scripts/prepare-cloudcc-auth.mjs --out temp-check/cloudcc-storage-state.ci.json
-```
-
-### 3. 先做 snapshot，不直接创建
-
-```bash
-node scripts/object-snapshot.mjs ^
-  --defs defs/publish-browser-field-defs.json ^
-  --state temp-check/cloudcc-storage-state.json ^
-  --setupBase https://global-gw.cloudcc.com
-```
-
-先看输出的 `object-snapshot-latest.json`，确认哪些对象存在、哪些缺失。
-
-### 4. dry-run 创建对象 / 字段
-
-对象 dry-run：
-
-```bash
-node scripts/object-create-from-snapshot.mjs ^
-  --snapshot temp-check/object-snapshot-latest.json ^
-  --defs defs/publish-browser-field-defs.json ^
-  --state temp-check/cloudcc-storage-state.json ^
-  --setupBase https://global-gw.cloudcc.com
-```
-
-字段 dry-run：
-
-```bash
-node scripts/field-create-from-snapshot.mjs ^
-  --defs defs/publish-browser-field-defs.json ^
-  --snapshot temp-check/object-snapshot-latest.json ^
-  --state temp-check/cloudcc-storage-state.json ^
-  --setupBase https://global-gw.cloudcc.com
-```
-
-确认 dry-run 没问题后，再补 `--execute`。
-
-### 5. 批量创建单个对象字段
-
-例如给 `colleges` 创建 phase1 字段：
-
-```bash
-node scripts/batch-create-fields.mjs ^
-  --defs defs/colleges-phase1-field-defs.json ^
-  --object colleges ^
-  --prefix a04 ^
-  --objid YOUR_OBJECT_ID ^
-  --label Colleges ^
-  --setupBase https://global-gw.cloudcc.com
-```
-
-注意：
-
-- `prefix`、`objid` 必须替换成目标环境真实值
-- 不建议直接复用别的租户里的对象 id
-
-### 6. 跑学校数据 pipeline
-
-构建：
-
-```bash
-node scripts/run-college-data-pipeline.mjs --config config/college-data-pipeline.json --mode build
-```
-
-仅校验 / dry-run：
-
-```bash
-node scripts/run-college-data-pipeline.mjs --config config/college-data-pipeline.json --mode dry-run
-```
-
-执行导入动作：
-
-```bash
-node scripts/run-college-data-pipeline.mjs --config config/college-data-pipeline.json --mode execute
-```
-
-## 高风险提醒
-
-- 不要把真实 `cloudcc-cli.config.js`、用户名、`secretKey`、`clientId`、`orgId` 直接发给外部协作者
-- 不要把某个环境的 `objid`、`layoutId`、`prefix` 原样抄到另一个租户
-- `config/college-data-pipeline.json` 里有本机绝对路径，需要按新环境修改
-- `temp-check/cloudcc-storage-state.json` 属于敏感登录态，不应打包分发
-
-## 重点查看文档
-
-- `docs/CloudCC_Objects_Fields_Design.md`
-- `docs/2026-04-18-cloudcc-demo-execution-playbook.md`
-- `docs/custom-domain-packaging-workflow.md`
-- `env/ENV_PARAMETER_GUIDE.md`
-- `docs/GITHUB_PUBLISH_GUIDE.md`
-
-## 对外发布说明
-
-如果你准备把这份包上传到 GitHub，请先看：
-
-- `docs/GITHUB_PUBLISH_GUIDE.md`
-
-这份包已经做过脱敏处理，但使用前仍然需要在目标环境里补齐：
-
-- CloudCC 租户参数
-- 目标域名
-- 目标对象 id / layout id / prefix
-- 本机文件路径

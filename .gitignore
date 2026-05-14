@@ -11,6 +11,8 @@ cloudcc-cli.config.js
 cloudcc-storage-state.json
 cloudcc-storage-state.ci.json
 .cloudcc-cache.json
+*.png
+*capture*.json
 
 # Runtime outputs
 temp-check/
@@ -24,4 +26,3 @@ coverage/
 Thumbs.db
 .idea/
 .vscode/
-

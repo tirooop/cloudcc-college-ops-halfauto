@@ -8,6 +8,7 @@
 - 字段创建脚本
 - object snapshot 脚本
 - field check / lookup check 脚本
+- 登录状态获取与字段创建截图脚本
 - 字段定义 JSON
 - 环境变量模板
 - 示例 snapshot / report
@@ -162,4 +163,38 @@ lookup 字段必须保证：
 - `samples/object-snapshot-latest.json`
 
 这些示例主要用于帮助理解输出格式，不代表目标租户真实配置。
+
+## 登录状态获取与截图
+
+这次新增了两个只放在小仓库里的文件：
+
+- `scripts/capture-cloudcc-login-and-field.mjs`
+- `scripts/capture-cloudcc-login-and-field.ps1`
+
+用途：
+
+1. 自动打开浏览器
+2. 让你手动完成一次 CloudCC 登录
+3. 让你手动创建一个示例字段
+4. 按回车后自动保存：
+   - 登录后的 `storageState`
+   - 创建字段请求 capture
+   - 当前页面截图
+
+PowerShell 用法：
+
+```powershell
+pwsh .\scripts\capture-cloudcc-login-and-field.ps1
+```
+
+也可以显式传参：
+
+```powershell
+pwsh .\scripts\capture-cloudcc-login-and-field.ps1 `
+  -SetupBase "https://global-gw.cloudcc.com" `
+  -TargetUrl "https://ap0.cloudcc.com/setup/#/settings/customobject" `
+  -OutDir ".\temp-check"
+```
+
+输出文件默认落到 `temp-check/`，并且已经被 `.gitignore` 忽略，不会被误提交。
 

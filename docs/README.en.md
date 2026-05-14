@@ -8,6 +8,7 @@ This handoff package is intentionally narrowed to CloudCC object and field autom
 - Field creation scripts
 - Object snapshot scripts
 - Field check and lookup check scripts
+- Login-state capture and post-field-creation screenshot scripts
 - Field definition JSON
 - Environment templates
 - Sample snapshot and report files
@@ -163,3 +164,36 @@ Most important parameters:
 
 These samples are for structure reference only and should not be treated as tenant truth.
 
+## Login State Capture and Screenshot
+
+This package now also includes:
+
+- `scripts/capture-cloudcc-login-and-field.mjs`
+- `scripts/capture-cloudcc-login-and-field.ps1`
+
+Purpose:
+
+1. Open a browser automatically
+2. Let you complete one CloudCC login manually if needed
+3. Let you create one sample field manually
+4. After you press Enter, automatically save:
+   - logged-in `storageState`
+   - field-creation request capture
+   - current page screenshot
+
+PowerShell usage:
+
+```powershell
+pwsh .\scripts\capture-cloudcc-login-and-field.ps1
+```
+
+Or with explicit arguments:
+
+```powershell
+pwsh .\scripts\capture-cloudcc-login-and-field.ps1 `
+  -SetupBase "https://global-gw.cloudcc.com" `
+  -TargetUrl "https://ap0.cloudcc.com/setup/#/settings/customobject" `
+  -OutDir ".\temp-check"
+```
+
+By default, outputs are written to `temp-check/`, and `.gitignore` already excludes them from commits.
